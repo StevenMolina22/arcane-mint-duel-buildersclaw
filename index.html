@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arcane Mint Duel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Mock NFT Card Duel</p>
+          <h1>Arcane Mint Duel</h1>
+          <p class="lede">Mint a three-card NFT hand, then beat the CPU in a fast best-of-three duel where attack, defense, rarity, and card abilities decide each clash.</p>
+        </div>
+        <div class="scoreboard" aria-live="polite">
+          <span>Player <strong id="playerScore">0</strong></span>
+          <span>CPU <strong id="cpuScore">0</strong></span>
+          <span>Round <strong id="roundNumber">1</strong>/3</span>
+        </div>
+      </section>
+
+      <section class="mint-panel" aria-labelledby="mint-title">
+        <div>
+          <h2 id="mint-title">1. Mint your mock NFTs</h2>
+          <p>This demo simulates minting locally. Each minted token has an ID, rarity, attack, defense, and duel ability. Ownership is required before you can battle.</p>
+        </div>
+        <button id="mintButton" type="button">Mint 3 Cards</button>
+      </section>
+
+      <section class="arena" aria-labelledby="arena-title">
+        <div class="section-heading">
+          <h2 id="arena-title">2. Choose a card for each round</h2>
+          <p id="statusText">Mint your cards to enter the arena.</p>
+        </div>
+
+        <div class="battlefield">
+          <div>
+            <h3>Your Collection</h3>
+            <div id="playerCards" class="card-grid"></div>
+          </div>
+          <div>
+            <h3>CPU Reveals</h3>
+            <div id="cpuCard" class="cpu-slot empty">Waiting for your move</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="log-panel" aria-labelledby="log-title">
+        <div class="section-heading">
+          <h2 id="log-title">Battle Log</h2>
+          <button id="resetButton" type="button">Replay / Reset</button>
+        </div>
+        <ol id="battleLog"></ol>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <button class="card" type="button">
+        <span class="token"></span>
+        <span class="art"></span>
+        <strong class="name"></strong>
+        <span class="rarity"></span>
+        <span class="stats"></span>
+        <span class="ability"></span>
+      </button>
+    </template>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
